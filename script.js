@@ -1,17 +1,20 @@
-const gameMoves = ['rock', 'paper', 'scissors'];
-let tie = 0;
-let player = 0;
-let computer = 0;
+import {changeColor,themeButton,payRespect} from './modules/design.js';
 
-function computerMove() {
-    const rnd = Math.floor(Math.random() * gameMoves.length);
+const moves={
+tie:0,
+player:0,
+computer:0,
+gameMoves :['rock', 'paper', 'scissors'],
+computerMove() {
+    const rnd = Math.floor(Math.random() * this.gameMoves.length);
 
-    return gameMoves[rnd];
+    return this.gameMoves[rnd];
 }
+};
 
-function playerMove(playerChoose) {
+window.playerMove=function (playerChoose) {
     let Pchoose = playerChoose.id;
-    let Cchoose=computerMove();
+    let Cchoose=moves.computerMove();
     
     checkMoves(Cchoose,Pchoose);
 }
@@ -28,56 +31,24 @@ function checkMoves(computerMove, playerMove) {
     setTimeout(()=>{spanComputer.classList.remove('computer')},1000);
 
     if (playerMove === computerMove) {
-        tie++;
-        spanTie.textContent=tie;
+        moves.tie++;
+        spanTie.textContent=moves.tie;
         spanTie.classList.add('tie');
     } else if (
         (playerMove === 'rock' && computerMove === 'scissors') ||
         (playerMove === 'paper' && computerMove === 'rock') ||
         (playerMove === 'scissors' && computerMove === 'paper')
     ) {
-        player++;
-        spanPlayer.textContent=player;
+        moves.player++;
+        spanPlayer.textContent=moves.player;
         spanPlayer.classList.add('player');
     } else {
-        computer++;
-        spanComputer.textContent=computer;
+        moves.computer++;
+        spanComputer.textContent=moves.computer;
         spanComputer.classList.add('computer');
     }
 }
 
-const spanRock=document.getElementById('rock-text');
-const spanPaper=document.getElementById('paper-text');
-const spanScissors=document.getElementById('scissors-text');
-
-
-setInterval(()=>{
-        spanRock.classList.add('rock-text');
-        setTimeout(()=>{spanRock.classList.remove('rock-text')},500);
-        spanPaper.classList.add('paper-text');
-        setTimeout(()=>{spanPaper.classList.remove('paper-text')},500);
-        spanScissors.classList.add('scissors-text');
-        setTimeout(()=>{spanScissors.classList.remove('scissors-text')},500);
-},1000);
-
-const btnTheme=document.querySelector('#theme-toggle');
-
-function changeTheme(){
-    document.body.classList.toggle('light-theme');
-
-    if (document.body.classList.contains('light-theme')) {
-        themeBtn.textContent = "Dark";
-    } else {
-        themeBtn.textContent = "White";
-    }
-}
-
-btnTheme.addEventListener('click',()=>{
-    changeTheme();
-});
-
-document.body.addEventListener('keydown',(event)=>{
-    if(event.key==='f'){
-        window.location.assign("https://www.youtube.com/watch?v=dQw4w9WgXcQ");
-    }
-});
+changeColor();
+themeButton();
+payRespect();

@@ -138,3 +138,21 @@ body {
 h1, h3, #results {
     color: var(--text-color);
 }
+
+a{
+     color: var(--text-color);
+    text-decoration: none;
+    position: relative;
+    top: 20px;
+    font-size: 20px;
+    transition: color 0.3s ease,font-size 0.3s ease;
+}
+
+a:hover{
+    font-size: 25px;
+    color: red;
+}
+
+a:active{
+    font-size: 20px;
+}
