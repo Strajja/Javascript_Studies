@@ -40,4 +40,6 @@ td {
 
 p {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  justify-content: center;
+  width: 300px;
 }
