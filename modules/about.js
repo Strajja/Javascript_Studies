@@ -75,9 +75,7 @@ setTimeout(() => {
 
 typeList();
 
-
 let p=new Person("Strahinja","Stefanović");
-let s=new Studies("C++","highschool");
 let intro="<br><h3 style='text-align=center';>"+p.getName()+"</h3><br>"+p.getAbout();
 
 document.getElementById('show').innerHTML=intro+aboutme.table;
